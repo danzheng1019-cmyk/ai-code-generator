@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI代码生成器</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- 引入Highlight.js用于代码高亮 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI代码生成器</h1>
+            <p class="subtitle">使用DeepSeek AI生成Python代码</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <label for="description">描述您的需求：</label>
+                <textarea 
+                    id="description" 
+                    placeholder="例如：编写一个函数，计算斐波那契数列的第n项"
+                    rows="5"
+                ></textarea>
+                <button id="generateBtn" onclick="generateCode()">
+                    <span id="btnText">生成代码</span>
+                    <span id="btnLoading" style="display: none;">生成中...</span>
+                </button>
+            </div>
+
+            <div class="output-section" id="outputSection" style="display: none;">
+                <div class="output-header">
+                    <h2>生成的代码</h2>
+                    <button class="copy-btn" onclick="copyCode()">📋 复制代码</button>
+                </div>
+                <div class="code-container">
+                    <pre><code id="codeOutput" class="language-python"></code></pre>
+                </div>
+            </div>
+
+            <div class="error-section" id="errorSection" style="display: none;">
+                <h3>⚠️ 错误</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by DeepSeek AI & FastAPI</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
